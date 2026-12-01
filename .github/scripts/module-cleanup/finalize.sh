@@ -52,7 +52,11 @@ SHORT="${SHORT_NAME:?SHORT_NAME required}"
 AGENT_RESULT="${AGENT_RESULT:-failure}"
 ARTIFACT_DIR="${ARTIFACT_DIR:-./agent-artifact}"
 
-git fetch origin main --depth=1
+test "$GITHUB_REPOSITORY" = "mohanad-hafez/opentelemetry-java-checks"
+case "${EXPERIMENT_BASE:?}" in integrated-module-g1c2-20261201-v4) ;; *) echo "Unexpected experiment base"; exit 1;; esac
+case "$MEMORY_BRANCH" in integrated-module-g1c2-v4-*-memory) ;; *) exit 1;; esac
+case "$WIP_BRANCH" in integrated-module-g1c2-v4-*-wip) ;; *) exit 1;; esac
+git fetch origin "$EXPERIMENT_BASE:refs/remotes/origin/main" --depth=1
 git fetch origin "$MEMORY_BRANCH" --depth=1 2>/dev/null || true
 git fetch origin "$WIP_BRANCH"    --depth=1 2>/dev/null || true
 
@@ -201,7 +205,7 @@ if [ "$SHOULD_FLUSH" = "true" ]; then
 
     gh pr create \
         --repo "$REPO" \
-        --base main \
+        --base "$EXPERIMENT_BASE" \
         --head "$BATCH_BRANCH" \
         --title "Module cleanup: batch of $TITLE_SUFFIX (run $RUN_ID)" \
         --body-file "$BODY_FILE" \
