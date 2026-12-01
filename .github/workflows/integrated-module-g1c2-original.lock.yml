@@ -1,0 +1,12 @@
+name: Module original
+on:
+  push:
+    branches: [integrated-module-registration-20261201-v1]
+  workflow_dispatch:
+jobs:
+  registration:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: 'true'
+# Registration 1
