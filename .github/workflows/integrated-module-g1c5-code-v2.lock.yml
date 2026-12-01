@@ -1,0 +1,12 @@
+name: Module diff code v2
+on:
+  push:
+    branches: [integrated-module-g1c5-registration-20261201-v2]
+  workflow_dispatch:
+jobs:
+  registration:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: 'true'
+# Registration 1
