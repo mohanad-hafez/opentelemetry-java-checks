@@ -16,7 +16,7 @@
 #      failure instead of treating it as a no-op.
 #   3. If wip diff vs origin/main has reached FLUSH_THRESHOLD files OR
 #      the queue is empty, atomically rename wip to a
-#      otelbot/module-cleanup-batch-<run_id> branch and open the PR. The wip
+#      integrated-module-g1c5-v2-batch-<run_id> branch and open the PR. The wip
 #      branch ceases to exist on remote until the next run recreates
 #      it from main.
 #   4. Leave self-dispatch to the workflow step that follows this script,
@@ -92,7 +92,11 @@ fi
 # Full history is required for `origin/main..origin/$WIP_BRANCH` log/diff
 # below. The finalize job's checkout uses `fetch-depth: 0`, so don't
 # re-shallow any of these refs with `--depth`.
-git fetch origin main
+test "$GITHUB_REPOSITORY" = "mohanad-hafez/opentelemetry-java-checks"
+case "${EXPERIMENT_BASE:?}" in integrated-module-g1c5-20261201-v2) ;; *) exit 1;; esac
+case "$MEMORY_BRANCH" in integrated-module-g1c5-v2-*-memory) ;; *) exit 1;; esac
+case "$WIP_BRANCH" in integrated-module-g1c5-v2-*-wip) ;; *) exit 1;; esac
+git fetch origin "$EXPERIMENT_BASE:refs/remotes/origin/main"
 git fetch origin "$MEMORY_BRANCH" 2>/dev/null || true
 git fetch origin "$WIP_BRANCH"    2>/dev/null || true
 
@@ -216,7 +220,7 @@ fi
 OPENED_PR=false
 if [ "$SHOULD_FLUSH" = "true" ]; then
     RUN_ID="${GITHUB_RUN_ID:-$(date -u +%Y%m%d%H%M%S)}"
-    BATCH_BRANCH="otelbot/module-cleanup-batch-$RUN_ID"
+    BATCH_BRANCH="integrated-module-g1c5-v2-batch-$RUN_ID"
 
     MODULE_COUNT=$(git -C "$WIP_WT" rev-list --count "origin/main..origin/$WIP_BRANCH")
 
@@ -253,7 +257,7 @@ if [ "$SHOULD_FLUSH" = "true" ]; then
 
     gh pr create \
         --repo "$REPO" \
-        --base main \
+        --base "$EXPERIMENT_BASE" \
         --head "$BATCH_BRANCH" \
         --title "Module cleanup: batch of $TITLE_SUFFIX (run $RUN_ID)" \
         --body-file "$BODY_FILE" \
