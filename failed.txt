@@ -1,0 +1,1 @@
+apache-httpclient-4.0:javaagent	2026-12-01T07:52:56Z	agent_result=failure
