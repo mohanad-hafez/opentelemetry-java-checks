@@ -1,0 +1,26 @@
+{
+  "name": "Module diff code v3",
+  "on": {
+    "push": {
+      "branches": [
+        "integrated-module-g1c5-registration-20261203-v3"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {},
+  "jobs": {
+    "registration": {
+      "if": "${{ false }}",
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "run": "true"
+        }
+      ]
+    }
+  },
+  "env": {
+    "REGISTRATION_REVISION": "1"
+  }
+}
