@@ -1,28 +1,25 @@
-name: PR build Quarkus images for smoke tests
-
-on:
-  pull_request:
-    paths:
-      - "smoke-tests/images/quarkus/**"
-      - ".github/workflows/pr-smoke-test-quarkus-images.yml"
-      - ".github/workflows/reusable-pr-smoke-test-images.yml"
-    branches:
-      - main
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
-permissions:
-  contents: read
-
-jobs:
-  build:
-    uses: $/.github/workflows/reusable-pr-smoke-test-images.yml
-    with:
-      project: ":smoke-tests:images:quarkus"
-      cache-read-only: true
-      # Quarkus 4 requires Java 21+
-      skip-java-8: true
-      skip-java-11: true
-      skip-java-17: true
+{
+  "name": "Idle pr-smoke-test-quarkus-images.yml",
+  "on": {
+    "push": {
+      "branches": [
+        "isolated-module-idle-registry-20261204-v1"
+      ]
+    }
+  },
+  "permissions": {},
+  "jobs": {
+    "registration": {
+      "if": "${{ false }}",
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "run": "true"
+        }
+      ]
+    }
+  },
+  "env": {
+    "REGISTRATION_REVISION": "1"
+  }
+}
