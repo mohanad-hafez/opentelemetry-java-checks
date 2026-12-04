@@ -20,6 +20,6 @@
     }
   },
   "env": {
-    "REGISTRATION_REVISION": "1"
+    "REGISTRATION_REVISION": "2"
   }
 }
