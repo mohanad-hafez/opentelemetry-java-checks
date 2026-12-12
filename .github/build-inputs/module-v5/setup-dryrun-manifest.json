@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "source_ref": "75e2241fce71364ae12e3f24f77d73fd9963acd7",
+  "purpose": "Model-free Linux setup verification only, not source task completion or performance measurement.",
+  "prompt_fixture_sha256": "f398bb27291492411dcdaba665e7539b94e4af767b28843c4f5fe6397fb93641",
+  "common_record": {
+    "schema_version": 1,
+    "kind": "workflow_configuration_data",
+    "engine_env": {
+      "MODULE_DIR": "instrumentation/apache-httpclient/apache-httpclient-4.0/javaagent",
+      "MODULE_SHORT_NAME": "apache-httpclient-4.0:javaagent",
+      "GRADLE_USER_HOME": "/tmp/gh-aw/agent/module-gradle-home"
+    },
+    "disposable_directory_configuration": {
+      "gradle_home": "/tmp/gh-aw/agent/module-gradle-home",
+      "project_directories": [
+        ".gradle",
+        "build"
+      ],
+      "nested_project_directories": "Each directory containing build.gradle.kts has .gradle and build directories.",
+      "provisioning_step_sha256": "661327e9652dbd794ad0a6f45b30694938c12085a4937ece3c9aab71fd951600",
+      "preexisting_gradle_home_rejected_by_setup": true,
+      "shared_gradle_cache_restore": false
+    }
+  },
+  "files": [
+    {
+      "path": ".github/workflows/integrated-module-g1c2-original.md",
+      "sha256": "60d94ef8078e16c048202c5536f7c8c1394f5f2b32c7df5bb9e42959c6c4b435"
+    },
+    {
+      "path": ".github/workflows/integrated-module-g1c2-code.md",
+      "sha256": "ac38a2e73b5826e2ba92ffe788c75e09ee60baaa877775677fd86abe3e68301d"
+    },
+    {
+      "path": ".github/scripts/module-cleanup/record-configured-setup.cjs",
+      "sha256": "fa29fce2d437e8be0b6679bfa3c2c08cb571f4f2de7b7ff648cba7502f2a3a14"
+    },
+    {
+      "path": ".github/scripts/module-cleanup/setup-dryrun.cjs",
+      "sha256": "9798023d38fe9af9778cb4c584be98bb107a8b145eb9914444cb0b1c30d4186b"
+    },
+    {
+      "path": ".github/build-inputs/module-v5/native-prompt.txt",
+      "sha256": "f398bb27291492411dcdaba665e7539b94e4af767b28843c4f5fe6397fb93641"
+    },
+    {
+      "path": ".github/build-inputs/module-v5/full-source-files.json",
+      "sha256": "1fe9053529897a59cedd034a2ed77222e9bbf0858b60975a7dac26afd52e981b"
+    },
+    {
+      "path": ".github/workflows/integrated-module-g1c2-v5-setup-dryrun.yml",
+      "sha256": "9272515b63d04f4c6aaa0f40a8fbfc2273c6c4948d5476f5d27e5f04385b9690"
+    }
+  ],
+  "source_tree": "093dad9f98d9d60316afcde16be743b6ce1f4571",
+  "source_files": 7356,
+  "overlay_paths": [
+    ".github/workflows/integrated-module-g1c2-original.md",
+    ".github/workflows/integrated-module-g1c2-code.md",
+    ".github/scripts/module-cleanup/record-configured-setup.cjs",
+    ".github/scripts/module-cleanup/setup-dryrun.cjs",
+    ".github/build-inputs/module-v5/native-prompt.txt",
+    ".github/build-inputs/module-v5/full-source-files.json",
+    ".github/build-inputs/module-v5/setup-dryrun-manifest.json",
+    ".github/workflows/integrated-module-g1c2-v5-setup-dryrun.yml"
+  ]
+}

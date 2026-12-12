@@ -1,0 +1,50 @@
+name: Module V5 setup dryrun
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: module-v5-setup-dryrun
+  cancel-in-progress: false
+jobs:
+  setup:
+    if: github.repository == 'mohanad-hafez/opentelemetry-java-checks' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/integrated-module-g1c2-20261212-v5-setup-dryrun'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        arm: [original, code]
+    steps:
+      - name: Read exact public owned controller without credentials
+        env:
+          CONTROLLER_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CONTROLLER_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir -p /tmp/gh-aw/agent/controller
+          cd /tmp/gh-aw/agent/controller
+          env -i PATH=/usr/local/bin:/usr/bin:/bin GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git init
+          env -i PATH=/usr/local/bin:/usr/bin:/bin GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null GIT_TERMINAL_PROMPT=0 git -c credential.helper= -c core.askPass= fetch --depth=1 https://github.com/mohanad-hafez/opentelemetry-java-checks.git "$CONTROLLER_SHA"
+          env -i PATH=/usr/local/bin:/usr/bin:/bin GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$CONTROLLER_SHA"
+      - name: Validate configured setup without a model or Gradle task
+        env:
+          ARM: ${{ matrix.arm }}
+        working-directory: /tmp/gh-aw/agent/controller
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$ARM" in original|code) ;; *) exit 1;; esac
+          env -i PATH=/usr/local/bin:/usr/bin:/bin node .github/scripts/module-cleanup/setup-dryrun.cjs "$ARM"
+      - name: Preserve setup evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: module-v5-setup-${{ matrix.arm }}
+          path: |
+            /tmp/gh-aw/agent/DRYRUN-RESULT.json
+            /tmp/gh-aw/agent/configuration-visibility-receipt.json
+          if-no-files-found: warn
+          retention-days: 30
