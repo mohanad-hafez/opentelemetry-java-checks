@@ -38,7 +38,7 @@
     },
     {
       "path": ".github/scripts/module-cleanup/setup-dryrun.cjs",
-      "sha256": "9798023d38fe9af9778cb4c584be98bb107a8b145eb9914444cb0b1c30d4186b"
+      "sha256": "149890daf8458f85b75a59a9d793d76132ed1dc2021f9f18259dc3c79627167d"
     },
     {
       "path": ".github/build-inputs/module-v5/native-prompt.txt",
