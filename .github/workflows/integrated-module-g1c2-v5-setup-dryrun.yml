@@ -1,0 +1,11 @@
+name: Model-free setup workflow registration
+on:
+  push:
+    branches: [integrated-module-g1c2-v5-registration-20261212]
+permissions: {}
+jobs:
+  registration:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: ':'
