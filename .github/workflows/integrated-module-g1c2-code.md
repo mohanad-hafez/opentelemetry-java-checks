@@ -36,7 +36,7 @@ on:
         type: string
         required: true
   push:
-    branches: [integrated-module-g1c2-20261212-v5]
+    branches: [integrated-module-g1c2-20261213-v6]
   status-comment: false
   reaction: none
 run-name: Module ${{ inputs.trial_id }}
@@ -128,7 +128,7 @@ jobs:
       - name: Check controlled run state
         env:
           TRIAL_ID: ${{ inputs.trial_id }}
-          MEMORY_BRANCH: integrated-module-g1c2-v5-${{ inputs.trial_id }}-memory
+          MEMORY_BRANCH: integrated-module-g1c2-v6-${{ inputs.trial_id }}-memory
         run: |
           set -euo pipefail
           case "$TRIAL_ID" in agent-01|agent-02|agent-03|code-01|code-02|code-03) ;; *) echo 'Unexpected trial identity'; exit 1;; esac
@@ -138,7 +138,7 @@ jobs:
         id: pick
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MEMORY_BRANCH: integrated-module-g1c2-v5-${{ inputs.trial_id }}-memory
+          MEMORY_BRANCH: integrated-module-g1c2-v6-${{ inputs.trial_id }}-memory
         run: |
           set -euo pipefail
           # processed.txt lives at the root of the memory branch.
@@ -209,8 +209,8 @@ jobs:
           ARTIFACT_DIR: ./agent-artifact
           WORKFLOW_FILE: integrated-module-g1c2-code.lock.yml
           EXPERIMENT_BASE: ${{ github.ref_name }}
-          MEMORY_BRANCH: integrated-module-g1c2-v5-${{ inputs.trial_id }}-memory
-          WIP_BRANCH: integrated-module-g1c2-v5-${{ inputs.trial_id }}-wip
+          MEMORY_BRANCH: integrated-module-g1c2-v6-${{ inputs.trial_id }}-memory
+          WIP_BRANCH: integrated-module-g1c2-v6-${{ inputs.trial_id }}-wip
         run: bash .github/scripts/module-cleanup/finalize.sh
 
 if: github.event_name == 'workflow_dispatch' && github.repository == 'mohanad-hafez/opentelemetry-java-checks'
@@ -270,7 +270,7 @@ post-steps:
       if(fs.realpathSync(file)!==path.resolve(fs.realpathSync('.'),file))throw Error('Recorder path changed');
       const fd=fs.openSync(file,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW);
       let bytes;try{const stat=fs.fstatSync(fd);if(!stat.isFile()||stat.size>100000)throw Error('Recorder type changed');bytes=fs.readFileSync(fd);}finally{fs.closeSync(fd);}
-      if(crypto.createHash('sha256').update(bytes).digest('hex')!=='d0202f01e5424eadd70fd38287da30efa50801fe5c988ab4d30aa7be21a2c4e9')throw Error('Pinned recorder changed');
+      if(crypto.createHash('sha256').update(bytes).digest('hex')!=='13d71cde5fbc76c0cc433fd215faa10454131225e870ea3ef0455aad4d9919ca')throw Error('Pinned recorder changed');
       const recorder=new Module(file,module);recorder.filename=file;recorder.paths=[];recorder._compile(bytes.toString('utf8'),file);
       recorder.exports.main(process.env.EXPECTED_CONTROLLER_SHA);
       NODE
