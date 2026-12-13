@@ -1,0 +1,39 @@
+{
+  "repository": "mohanad-hafez/ghaw-playground",
+  "source_commit": "8805b9536a58137b1b722ae4598631040e4760c4",
+  "title": "CTFLab Flag Triggers Without Completing the Required File Upload",
+  "body": "### Page, phase, or requirement\n\nPhase 1 Capstone: Linux CTF Lab\n\n### Page URL\n\nn/a\n\n### Environment\n\nWSL, Lab environment using ctf_user\n\n### What happened, and what did you expect?\n\nThe lab instructions state:\nLab 10 - \"From your own computer, upload a new file into ~/ctf_challenges on the VM to trigger the flag. It is broadcast to your open terminals.\"\n\nHowever, the flag is triggered simply by manually creating a new file inside ~/ctf_challenges from within the remote VM terminal. I created a file by mistake in the directory and noticed the broadcast.\n\nExpected Behavior:\nThe flag should only trigger when a new file is uploaded into ~/ctf_challenges from the user's local computer.\n\nActual Behavior:\nCreating a file directly within the remote VM triggers the flag, allowing users to bypass the intended upload exercise.\n\n### Steps to reproduce\n\n1. Launch the lab and open the remote VM terminal.\n2. Navigate to ~/ctf_challenges.\n3. Create a new file using a command such as touch test.txt.\n4. Observe that the flag appears in the open terminals.\n\n### Exact error or evidence\n\n<img width=\"783\" height=\"201\" alt=\"Screenshot 2026-12-08 134027\" src=\"https://github.com/user-attachments/assets/79e94978-28b3-4a46-85f9-0dec7ce92e9d\" />\n\n```\n========== CHALLENGE 10: REMOTE UPLOAD ==========\nA new file was uploaded to /home/ctf_user/ctf_challenges.\nHere is your flag: ...\n==================================================\n```\n\n### Impact and workaround\n\nI was still able to complete the lab, however the lab can be completed without practicing the intended file transfer workflow.\n\n### Report context\n\n_No response_",
+  "workload_sha256": "1346ff1ab57265df17af359d8f4c9eb2fb7836e8be500ad88cfae664f98dec50",
+  "rows": [
+    {
+      "trial": "agent-01",
+      "arm": "original",
+      "issue_number": 206
+    },
+    {
+      "trial": "code-01",
+      "arm": "code",
+      "issue_number": 207
+    },
+    {
+      "trial": "code-02",
+      "arm": "code",
+      "issue_number": 208
+    },
+    {
+      "trial": "agent-02",
+      "arm": "original",
+      "issue_number": 209
+    },
+    {
+      "trial": "agent-03",
+      "arm": "original",
+      "issue_number": 210
+    },
+    {
+      "trial": "code-03",
+      "arm": "code",
+      "issue_number": 211
+    }
+  ]
+}
