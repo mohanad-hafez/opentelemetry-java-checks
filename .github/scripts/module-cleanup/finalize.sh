@@ -53,9 +53,9 @@ AGENT_RESULT="${AGENT_RESULT:-failure}"
 ARTIFACT_DIR="${ARTIFACT_DIR:-./agent-artifact}"
 
 test "$GITHUB_REPOSITORY" = "mohanad-hafez/opentelemetry-java-checks"
-case "${EXPERIMENT_BASE:?}" in integrated-module-g1c2-20261213-v6) ;; *) echo "Unexpected experiment base"; exit 1;; esac
-case "$MEMORY_BRANCH" in integrated-module-g1c2-v6-*-memory) ;; *) exit 1;; esac
-case "$WIP_BRANCH" in integrated-module-g1c2-v6-*-wip) ;; *) exit 1;; esac
+case "${EXPERIMENT_BASE:?}" in integrated-module-g1c2-20261213-v7) ;; *) echo "Unexpected experiment base"; exit 1;; esac
+case "$MEMORY_BRANCH" in integrated-module-g1c2-v7-*-memory) ;; *) exit 1;; esac
+case "$WIP_BRANCH" in integrated-module-g1c2-v7-*-wip) ;; *) exit 1;; esac
 git fetch origin "$EXPERIMENT_BASE:refs/remotes/origin/main" --depth=1
 git fetch origin "$MEMORY_BRANCH" --depth=1 2>/dev/null || true
 git fetch origin "$WIP_BRANCH"    --depth=1 2>/dev/null || true

@@ -36,7 +36,7 @@ on:
         type: string
         required: true
   push:
-    branches: [integrated-module-g1c2-20261213-v6]
+    branches: [integrated-module-g1c2-20261213-v7]
   status-comment: false
   reaction: none
 run-name: Module ${{ inputs.trial_id }}
@@ -128,7 +128,7 @@ jobs:
       - name: Check controlled run state
         env:
           TRIAL_ID: ${{ inputs.trial_id }}
-          MEMORY_BRANCH: integrated-module-g1c2-v6-${{ inputs.trial_id }}-memory
+          MEMORY_BRANCH: integrated-module-g1c2-v7-${{ inputs.trial_id }}-memory
         run: |
           set -euo pipefail
           case "$TRIAL_ID" in agent-01|agent-02|agent-03|code-01|code-02|code-03) ;; *) echo 'Unexpected trial identity'; exit 1;; esac
@@ -138,7 +138,7 @@ jobs:
         id: pick
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          MEMORY_BRANCH: integrated-module-g1c2-v6-${{ inputs.trial_id }}-memory
+          MEMORY_BRANCH: integrated-module-g1c2-v7-${{ inputs.trial_id }}-memory
         run: |
           set -euo pipefail
           # processed.txt lives at the root of the memory branch.
@@ -203,8 +203,8 @@ jobs:
           ARTIFACT_DIR: ./agent-artifact
           WORKFLOW_FILE: integrated-module-g1c2-original.lock.yml
           EXPERIMENT_BASE: ${{ github.ref_name }}
-          MEMORY_BRANCH: integrated-module-g1c2-v6-${{ inputs.trial_id }}-memory
-          WIP_BRANCH: integrated-module-g1c2-v6-${{ inputs.trial_id }}-wip
+          MEMORY_BRANCH: integrated-module-g1c2-v7-${{ inputs.trial_id }}-memory
+          WIP_BRANCH: integrated-module-g1c2-v7-${{ inputs.trial_id }}-wip
         run: bash .github/scripts/module-cleanup/finalize.sh
 
 if: github.event_name == 'workflow_dispatch' && github.repository == 'mohanad-hafez/opentelemetry-java-checks'
