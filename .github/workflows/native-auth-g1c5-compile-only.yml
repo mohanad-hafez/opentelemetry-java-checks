@@ -1,0 +1,11 @@
+name: Register compiler check
+on:
+  push:
+    branches: [technical-native-auth-g1c5-compile-20261213-registration]
+permissions: {}
+jobs:
+  register:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: 'true'
