@@ -1,5 +1,8 @@
 name: Prove owned K3s native recovery with complete client phase evidence
 on:
+  push:
+    branches:
+      - technical-k3s-real-runtime-public-r4-20261214
   workflow_dispatch: {}
 permissions:
   contents: read
