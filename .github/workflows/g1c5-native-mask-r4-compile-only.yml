@@ -1,0 +1,71 @@
+name: Compile native module masking hook
+on:
+  workflow_dispatch: null
+permissions: {}
+concurrency:
+  group: g1c5-native-mask-r4-compile-only
+  cancel-in-progress: false
+jobs:
+  compile:
+    if: github.repository == 'mohanad-hafez/opentelemetry-java-checks' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/technical-g1c5-native-mask-r4-20261214'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        case:
+          - g1c5-code-native-mask-r4
+    env:
+      GH_TOKEN: ""
+      GITHUB_TOKEN: ""
+      FROZEN_MANIFEST_SHA256: 103fee14ba49b81e716273b9e54c8afcc84cfd8fc15b92bdba96fb6e6e21e679
+    steps:
+      - name: Read exact public owned technical controller without credentials
+        env:
+          CONTROLLER_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CONTROLLER_SHA" =~ ^[a-f0-9]{40}$ ]]
+          mkdir -p /tmp/ghaw-compile/controller
+          cd /tmp/ghaw-compile/controller
+          env -i PATH=/usr/local/bin:/usr/bin:/bin GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git init
+          env -i PATH=/usr/local/bin:/usr/bin:/bin GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null GIT_TERMINAL_PROMPT=0 git -c credential.helper= -c core.askPass= -c core.hooksPath=/dev/null fetch --depth=1 https://github.com/mohanad-hafez/opentelemetry-java-checks.git "$CONTROLLER_SHA"
+          env -i PATH=/usr/local/bin:/usr/bin:/bin GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null git -c core.hooksPath=/dev/null checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$CONTROLLER_SHA"
+      - name: Verify immutable compile scripts and complete source input
+        env:
+          CASE: ${{ matrix.case }}
+        working-directory: /tmp/ghaw-compile/controller
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'b2d9611696a220e2bf2f0fcdc0ca886accc3db35528157cd98a9c044f82fc6fd  .github/compile-only-g1c5-mask-r4/prepare_inputs.cjs' | sha256sum --check
+          echo 'cfdd31ec639812a23d00401288230d15fb360cdda0f2dc1c5dd7a79fcd8e40aa  .github/compile-only-g1c5-mask-r4/compile_inputs.cjs' | sha256sum --check
+          node .github/compile-only-g1c5-mask-r4/prepare_inputs.cjs "$CASE"
+      - name: Acquire exact official Linux compiler bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ghaw-compile/compiler
+          curl --fail --location --proto '=https' --tlsv1.2 --max-time 180 --retry 0 'https://github.com/github/gh-aw/releases/download/v1.2.2/linux-amd64' --output /tmp/ghaw-compile/compiler/gh-aw
+          echo 'c2378d85466d29cdbdfebd0e513557b5cbec18d34f44e7cc00c2fa323687a153  /tmp/ghaw-compile/compiler/gh-aw' | sha256sum --check
+          test "$(stat -c %s /tmp/ghaw-compile/compiler/gh-aw)" = '51249312'
+          chmod 755 /tmp/ghaw-compile/compiler/gh-aw
+      - name: Compile only and preserve distinct results
+        env:
+          CASE: ${{ matrix.case }}
+        working-directory: /tmp/ghaw-compile/controller
+        shell: bash
+        run: |
+          set -euo pipefail
+          node .github/compile-only-g1c5-mask-r4/compile_inputs.cjs "$CASE"
+      - name: Preserve technical compile evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: compile-only-${{ matrix.case }}-${{ github.run_id }}
+          path: /tmp/ghaw-compile/${{ matrix.case }}/evidence/
+          if-no-files-found: warn
+          retention-days: 30
