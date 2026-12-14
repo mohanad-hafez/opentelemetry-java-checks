@@ -1,5 +1,8 @@
 name: Prove real owned K3s runtime with target disk and readable diagnostics
 on:
+  push:
+    branches:
+      - technical-k3s-real-runtime-public-r2-20261214
   workflow_dispatch: {}
 permissions:
   contents: read
