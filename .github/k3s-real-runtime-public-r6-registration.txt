@@ -1,0 +1,1 @@
+Register numeric owned-control addressing proof only.
