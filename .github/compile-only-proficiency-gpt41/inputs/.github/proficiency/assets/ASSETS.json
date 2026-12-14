@@ -1,0 +1,46 @@
+{
+  "at": "2026-12-01T13:09:36.152Z",
+  "source_ref": "9ba0721f1b9ce22b1331eaaa8712f72732d91228",
+  "source_tree": "7eeceb4bb7160db79a3c2b8b965c9e88172e2552",
+  "bundle_sha256": "75758485576772ce3af64fe2de6d15dad6c7bd0985ed2617707fe84ce4067994",
+  "filesystem_mtime": 1776316310,
+  "files": [
+    {
+      "name": "input.bundle.b64",
+      "bytes": 2055156,
+      "sha256": "b49b89d440298842c6ce3c02e9a3d8ae1c5dad1a136ab8b9a19df42033c2a211"
+    },
+    {
+      "name": "wheelhouse.zip.b64",
+      "bytes": 7265524,
+      "sha256": "cd4e398d96c67812f19483e78b4eae2914d3dcfba0ff5924ccc09aaeda35286b"
+    },
+    {
+      "name": "WHEELHOUSE-MANIFEST-V1.json",
+      "bytes": 20001,
+      "sha256": "9bcadde317e61a19d894c5b623d0f52697d1fbd27d03cdb6bd04e9134f9a3da6"
+    },
+    {
+      "name": "measure_ai_proficiency-0.5.1-py3-none-any.whl",
+      "bytes": 64221,
+      "sha256": "a2138b38a78d68c722038986a4b36ebe573db009fee5ae35aeb362384af43244"
+    },
+    {
+      "name": "requirements.lock",
+      "bytes": 2680,
+      "sha256": "01222d98a625f0569340079a166a157140c1e8e737a8bac0bcfcf39186a0315a"
+    }
+  ],
+  "python": "3.12.14",
+  "distribution": "0.5.1",
+  "supporting_dependencies": "Hash-pinned shared runtime dependencies. Not a historical installed-environment reconstruction.",
+  "history_depth": 2,
+  "commands": [
+    "measure-ai-proficiency --format json --output proficiency-report.json",
+    "measure-ai-proficiency --format markdown --output proficiency-report.md"
+  ],
+  "command_note": "These commands match the selected authored workflow. The obsolete-v note in the old warm input file concerns an earlier trial and does not apply to this source.",
+  "original_preparation": "Prepare source, wheel files and an empty venv only. The original agent must install and run the scanner. Code does those operations in the integrated arm.",
+  "report_paths": "Both native commands write inside the scanned source, in JSON then Markdown order, exactly as the authored commands specify. Do not silently move outputs outside the repository.",
+  "gold_answers_deployed": false
+}
