@@ -1,0 +1,55 @@
+{
+  "controlled_versions": {
+    "ubuntu": "24.04 release20261017",
+    "k3s": "v1.34.3+k3s1",
+    "headscale": "v0.27.1",
+    "tailscale": "v1.90.9",
+    "AWF": "0.27.11",
+    "QEMU": "1:8.2.2+ds-0ubuntu1.18",
+    "apt_snapshot": "20261201T000000Z"
+  },
+  "historical_Pi_versions_known": false,
+  "downloads": [
+    {
+      "filename": "ubuntu.img",
+      "url": "https://cloud-images.ubuntu.com/releases/noble/release-20261017/ubuntu-24.04-server-cloudimg-amd64.img",
+      "sha256": "04e8f2461a16a44e78a370284471f29616cdd9baf1893df25807b71f985b6c94",
+      "max_bytes": 2147483648
+    },
+    {
+      "filename": "k3s",
+      "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.3%2Bk3s1/k3s",
+      "sha256": "f95350e3997165974d1d1406f01aabaf869aed7ca790cc2d83a92a82f26a06c5",
+      "bytes": 74903736
+    },
+    {
+      "filename": "k3s-images.tar.gz",
+      "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.3%2Bk3s1/k3s-airgap-images-amd64.tar.gz",
+      "sha256": "499d7fb0b2eab200e9bf9b3935ce787a7fa0597933dce25ad091703933d6ecc8",
+      "bytes": 184770016
+    },
+    {
+      "filename": "headscale",
+      "url": "https://github.com/juanfont/headscale/releases/download/v0.27.1/headscale_0.27.1_linux_amd64",
+      "sha256": "af2a232ff407c100f05980b4d8fceaafc7fdb2e8de5eba8e184a8bb029cb6c00",
+      "bytes": 57684152
+    },
+    {
+      "filename": "awf",
+      "url": "https://github.com/github/gh-aw-firewall/releases/download/v0.27.11/awf-linux-x64",
+      "sha256": "da28bf852554e24ed6d41ff87cbd4be177db08c86281330bedae022b57a3bf9b",
+      "bytes": 55354983
+    },
+    {
+      "filename": "tailscale.tgz",
+      "url": "https://pkgs.tailscale.com/stable/tailscale_1.90.9_amd64.tgz",
+      "sha256": "c61bad47c11647b579c15906dabdd20b58252e826306b6415a04fca78d14bedb",
+      "max_bytes": 104857600
+    }
+  ],
+  "images": [
+    "ghcr.io/github/gh-aw-firewall/agent:0.27.11@sha256:979723c628182da7729333f2208bb249fd25ddee579645cf9a3892d681a929c7",
+    "ghcr.io/github/gh-aw-firewall/api-proxy:0.27.11@sha256:807e4831999b44513b0a66e5859d478dc4da7ae74ab1918cec967d513f95bf9d",
+    "ghcr.io/github/gh-aw-firewall/squid:0.27.11@sha256:ff27ea0525ad953a6adee28a5fbe9d2e22be47dbec755c15767af4ea3f91df7d"
+  ]
+}
