@@ -1,0 +1,4 @@
+'use strict';
+const fs=require('fs'),path=require('path'),a=require('assert/strict');
+function record(folder,preflight,runtime){a(path.isAbsolute(folder));a.equal(path.basename(folder),'controlled-k3s-evidence');a.equal(runtime,'skipped','Never synthesize evidence for an executed runtime');a(['failure','cancelled'].includes(preflight),'Require failed or cancelled preflight');a(!fs.existsSync(folder),'Never overwrite existing runtime or partial evidence');const parent=path.dirname(folder);a.equal(fs.realpathSync(parent),path.resolve(parent),'Evidence parent must be canonical');fs.mkdirSync(folder,{mode:0o755});const x={phase:'not-started',runtime_started:false,preflight_step_outcome:preflight,runtime_step_outcome:runtime,model_calls:0};fs.writeFileSync(path.join(folder,'PHASE-RESULT.json'),JSON.stringify(x,null,2)+'\n',{flag:'wx',mode:0o644});return x;}
+if(require.main===module)record(...process.argv.slice(2));module.exports={record};
