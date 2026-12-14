@@ -1,0 +1,102 @@
+{
+  "original_compile_run_id": 49232828663,
+  "source_commit": "a111c4c9227ac1921219f30ee27fca62169144af",
+  "compiler": {
+    "version": "v1.2.2",
+    "source_commit": "399a445fe2d8926c616b54b1b82a16b5b2be4445",
+    "official_release_id": 439944533,
+    "official_asset_id": 730089702,
+    "url": "https://github.com/github/gh-aw/releases/download/v1.2.2/linux-amd64",
+    "size": 51249312,
+    "sha256": "c2378d85466d29cdbdfebd0e513557b5cbec18d34f44e7cc00c2fa323687a153",
+    "source_provenance": "module/prospective-v6-attributes-20261213/compile-only-preparation/COMPILER-ACQUISITION.json"
+  },
+  "raw": [
+    {
+      "arm": "original",
+      "source": "riksdag/public-sync-source-closure-20261214/common-native-v221-condition-v4/combined-proof-package-v4/evidence/artifacts/riksdag-common-native-v221-49232828663/home/runner/work/_temp/riksdag-combined-proof/original-native-raw.lock.yml",
+      "sha256": "3dc5bfa2981dca74b798fd3d24eb2686fc460f0ee6446c22493859d3a4d48899",
+      "bytes": 171669
+    },
+    {
+      "arm": "code",
+      "source": "riksdag/public-sync-source-closure-20261214/common-native-v221-condition-v4/combined-proof-package-v4/evidence/artifacts/riksdag-common-native-v221-49232828663/home/runner/work/_temp/riksdag-combined-proof/code-native-raw.lock.yml",
+      "sha256": "dd1c453854cc48d5c70266f90d45dd70309cc6ad664cc5d9fb8103c012180419",
+      "bytes": 171573
+    },
+    {
+      "arm": "child",
+      "source": "riksdag/public-sync-source-closure-20261214/common-native-v221-condition-v4/combined-proof-package-v4/evidence/artifacts/riksdag-common-native-v221-49232828663/home/runner/work/_temp/riksdag-combined-proof/child-native-raw.lock.yml",
+      "sha256": "e128566aaf7e75cf8bdc9f0effe86c1942b978895c70b9dc54079b3e41a93b46",
+      "bytes": 169029
+    }
+  ],
+  "compile_and_overlay": {
+    "at": "2026-12-14T07:10:21.688Z",
+    "source_commit": "a111c4c9227ac1921219f30ee27fca62169144af",
+    "source_files_verified": 2845,
+    "rows": [
+      {
+        "arm": "original",
+        "native_emission": "authoritative Linux v1.2.2",
+        "raw_sha256": "3dc5bfa2981dca74b798fd3d24eb2686fc460f0ee6446c22493859d3a4d48899",
+        "AST_matches_frozen_preview": true,
+        "operational_overlay": {
+          "only_local_image_removed_from_pull": "riksdag-native-v221:9f9f11532a2f1003077f94bcbdf76fac2deb754a",
+          "local_source_build_ID_checked": true,
+          "all_other_pull_arguments_unchanged": true,
+          "actual_native_backend_ID_network_mounts_env_checked": true,
+          "source_model_publisher_validator_and_finalizer_unchanged": true
+        }
+      },
+      {
+        "arm": "code",
+        "native_emission": "authoritative Linux v1.2.2",
+        "raw_sha256": "dd1c453854cc48d5c70266f90d45dd70309cc6ad664cc5d9fb8103c012180419",
+        "AST_matches_frozen_preview": true,
+        "operational_overlay": {
+          "only_local_image_removed_from_pull": "riksdag-native-v221:9f9f11532a2f1003077f94bcbdf76fac2deb754a",
+          "local_source_build_ID_checked": true,
+          "all_other_pull_arguments_unchanged": true,
+          "actual_native_backend_ID_network_mounts_env_checked": true,
+          "source_model_publisher_validator_and_finalizer_unchanged": true
+        }
+      },
+      {
+        "arm": "child",
+        "native_emission": "authoritative Linux v1.2.2",
+        "raw_sha256": "e128566aaf7e75cf8bdc9f0effe86c1942b978895c70b9dc54079b3e41a93b46",
+        "AST_matches_frozen_preview": true,
+        "operational_overlay": {
+          "only_local_image_removed_from_pull": "riksdag-native-v221:9f9f11532a2f1003077f94bcbdf76fac2deb754a",
+          "local_source_build_ID_checked": true,
+          "all_other_pull_arguments_unchanged": true,
+          "actual_native_backend_ID_network_mounts_env_checked": true,
+          "source_model_publisher_validator_and_finalizer_unchanged": true
+        }
+      }
+    ],
+    "models": 0,
+    "scientific_admission": false
+  },
+  "source_workflows": [
+    {
+      "arm": "original",
+      "path": ".github/workflows/integrated-riksdag-v221-original.md",
+      "sha256": "1646aae79ed8eb3a17a2620253cc0517354ff12e6f3d237093681708259d1a83"
+    },
+    {
+      "arm": "code",
+      "path": ".github/workflows/integrated-riksdag-v221-code.md",
+      "sha256": "c11e0229c8f5d5fcf1cbe05a60728bd15df389a319d5a063586ccbcc7f98d596"
+    },
+    {
+      "arm": "child",
+      "path": ".github/workflows/news-translate.md",
+      "sha256": "f13cb3ef6cc27a2a32ed39a7d33ef32a8b465fa25b3d225629d7deec34c92d86"
+    }
+  ],
+  "root_acceptance_required_before_technical_run": true,
+  "source_workflows_changed": false,
+  "source_scientific_calls": 0
+}
