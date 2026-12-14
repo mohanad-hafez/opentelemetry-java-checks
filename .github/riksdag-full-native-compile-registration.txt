@@ -1,0 +1,1 @@
+Register one full-source native three-graph compilation only.
