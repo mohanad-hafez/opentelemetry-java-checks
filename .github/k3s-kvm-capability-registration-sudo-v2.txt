@@ -1,0 +1,1 @@
+Register one guarded standard runner KVM capability probe.
