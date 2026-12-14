@@ -1,0 +1,37 @@
+name: Module local main alias technical proof
+on:
+  workflow_dispatch: null
+  push:
+    branches:
+      - technical-g1c5-main-alias-20261214
+permissions:
+  contents: read
+jobs:
+  alias:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: mohanad-hafez/opentelemetry-java-checks
+          ref: 4ae2562ea3f05a3cd87b3e61eb8f4e41296a57bc
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prove exact local alias and unchanged native fetch
+        run: |-
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '4ae2562ea3f05a3cd87b3e61eb8f4e41296a57bc'
+          test "$(git rev-parse refs/remotes/origin/integrated-module-g1c5-20261213-v4)" = '4ae2562ea3f05a3cd87b3e61eb8f4e41296a57bc'
+          before="$(git ls-remote --refs origin refs/heads/main)"
+          git update-ref refs/remotes/origin/main '4ae2562ea3f05a3cd87b3e61eb8f4e41296a57bc'
+          EXPERIMENT_BASE='integrated-module-g1c5-20261213-v4'
+          git fetch origin "$EXPERIMENT_BASE:refs/remotes/origin/main"
+          test "$(git rev-parse refs/remotes/origin/main)" = '4ae2562ea3f05a3cd87b3e61eb8f4e41296a57bc'
+          test "$(git ls-remote --refs origin refs/heads/main)" = "$before"
+          printf '%s\n' '{"technical_only":true,"native_first_fetch_passed":true,"local_main_alias":"4ae2562ea3f05a3cd87b3e61eb8f4e41296a57bc","remote_main_unchanged":true,"source_finalizer_executed":false,"model_calls":0}' > "$RUNNER_TEMP/g1c5-alias-proof.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: g1c5-local-main-alias-proof
+          path: ${{ runner.temp }}/g1c5-alias-proof.json
+          if-no-files-found: error
+    if: github.event_name == 'workflow_dispatch'
+    timeout-minutes: 10
