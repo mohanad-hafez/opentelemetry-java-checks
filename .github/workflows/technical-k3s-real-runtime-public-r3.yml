@@ -1,5 +1,8 @@
 name: Prove owned K3s main-process fault and native recovery only
 on:
+  push:
+    branches:
+      - technical-k3s-real-runtime-public-r3-20261214
   workflow_dispatch: {}
 permissions:
   contents: read
