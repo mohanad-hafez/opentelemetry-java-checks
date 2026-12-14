@@ -1,0 +1,216 @@
+{
+  "source_commit": "9f9f11532a2f1003077f94bcbdf76fac2deb754a",
+  "base_image": "node@sha256:152aceace5c03e2597988763165ee33e3fd3633636db0fc983cd2e126b02cfde",
+  "files": [
+    {
+      "path": "mcp/Dockerfile",
+      "git_blob": "45838c170bfe5c09b31fb2bc4c122e0e298cfdb4",
+      "sha256": "e1afff160e3563c9fba0933c58e5a6659a0699e1af3fd7371993ce1510ef6266"
+    },
+    {
+      "path": "mcp/LICENSE",
+      "git_blob": "735183a5df27d6cb3bf480ce76dccb32d2c21e3d",
+      "sha256": "bb6ee23c0d3a300227a3f2fb6c87a75c7c20e822f0266673ad5188127a992260"
+    },
+    {
+      "path": "mcp/package.json",
+      "git_blob": "6a7e19b3173bfe1f3fb865667fd8392665d11adb",
+      "sha256": "f888dc7b76c51cf4f25c8a05729278d0f39e0aaba4b4ad7fb8a612ae90579066"
+    },
+    {
+      "path": "mcp/src/core/mcpServer.ts",
+      "git_blob": "898165366ce68154f6b86c9146b13414b5f7b5fa",
+      "sha256": "62f4418b2b680a9f9bdbcb3f9ae8bd39d62ad12463b262c70b660646f3286318"
+    },
+    {
+      "path": "mcp/src/data/dictionary.ts",
+      "git_blob": "512617bb9c4916f15741934b688ba737e0ed40d0",
+      "sha256": "2bb36e1b82cc4456193d6caf676065be5c86fb140775ce997e74da2f8f72e89f"
+    },
+    {
+      "path": "mcp/src/data/riksmoten.ts",
+      "git_blob": "821d7a466447e1a15cf89697a455a21acc03babd",
+      "sha256": "42057a6808107f9ce0a7a3eb9125f9dc2490fe0f44d69012dbc337fcd7ddb079"
+    },
+    {
+      "path": "mcp/src/data/toolGuide.md",
+      "git_blob": "5d6af696b363508134ecd3c8995c86428caa0508",
+      "sha256": "34bfa71ff041b620bf4e257b33afea75e7052b86279081660604137cac4af999"
+    },
+    {
+      "path": "mcp/src/data/toolGuide.ts",
+      "git_blob": "950a3b460f4b4cb05cb1dbb4082ad8007905dae4",
+      "sha256": "0d9ddec4fa4b8f9f4620ed889c4bb4534524f6938babde908e3e5e06c85a38e2"
+    },
+    {
+      "path": "mcp/src/data/workflow.ts",
+      "git_blob": "2e3d6374f06feb9a67e16fd4e910fd762e38ebcf",
+      "sha256": "f07d9e75e4065955d19f2b6c0ed5f2cfa9c05ec187205e94d8363c37cdcf132d"
+    },
+    {
+      "path": "mcp/src/index.ts",
+      "git_blob": "e0a5c4b9dfdb58b14c1e7e1178f1e871c4e32638",
+      "sha256": "8b9a0df31632385a2793bc46ea7650a1faa0fae0813568371beccb48a31d348f"
+    },
+    {
+      "path": "mcp/src/resources/index.ts",
+      "git_blob": "bfe7906c6f5a84fc3cd227ef242ed75c468b1814",
+      "sha256": "de236c0e92bb527f20f102560e90d92f99a8c639dc90bb87e069a02aa8e12a28"
+    },
+    {
+      "path": "mcp/src/server.ts",
+      "git_blob": "045b1ba859d2b9858121a0587ecefee80aa7b24d",
+      "sha256": "e7cdc1b48b072b01a3eb3ff0058b13a048e647fed8120c2047df4dc90137a646"
+    },
+    {
+      "path": "mcp/src/tools/content.ts",
+      "git_blob": "f4fd842eacd591d504941415083635239194702e",
+      "sha256": "0cba81bc6b4484f23342c256bdd69da7360e9f5670b16fe5b0a61d514752fd10"
+    },
+    {
+      "path": "mcp/src/tools/enhancedGovernmentSearch.ts",
+      "git_blob": "b8d1e095b6dee00261c8f1daf83963563a60b75b",
+      "sha256": "b061d11ffd23673d73752c0b3cd38ab4af054e0342a6f2a2573e6b493c086845"
+    },
+    {
+      "path": "mcp/src/tools/fetch.ts",
+      "git_blob": "86759f85ac971199b927c34c78dd36036f829b8f",
+      "sha256": "2c33666928a8b7f357fa4ea58840988a81b24e5bbd5e3c31a190a5a25d88168c"
+    },
+    {
+      "path": "mcp/src/tools/g0vCategoryCodes.ts",
+      "git_blob": "0559df2f614a6b22b79b58feaac42923dbb4fb64",
+      "sha256": "402bcb26b61cbefd4b7f2e512add03cb9da898069d7f76e0c05bfbb67e9d410a"
+    },
+    {
+      "path": "mcp/src/tools/g0vDepartmentAnalysis.ts",
+      "git_blob": "356adce553db1fb7dc59ac532a370a3c93bc0303",
+      "sha256": "115a2dae3252975e95dcfb646d5264d95a980f40f73070f3d6cc39a8e6603fc4"
+    },
+    {
+      "path": "mcp/src/tools/g0vDocumentContent.ts",
+      "git_blob": "9d5c2aaaba0c293dec86901fa1cf01e4c8d81572",
+      "sha256": "52c26d000f89c4d52ef92564753441df6bd0d22e3a15c2ac414d93da3d7c3c6e"
+    },
+    {
+      "path": "mcp/src/tools/g0vLatestUpdate.ts",
+      "git_blob": "6be94ab4945482a0d491572996809d4dc14fdf80",
+      "sha256": "8f1c93aaecab81268741568b24d6215da8728acc4b1610f215ebcb0cd492bae0"
+    },
+    {
+      "path": "mcp/src/tools/g0vTypes.ts",
+      "git_blob": "a05e5f19f92ef00a283338af93382db395a90067",
+      "sha256": "478a59802e1d3666d42fba006814a217608def90d01e477a339bab08ca24c3c2"
+    },
+    {
+      "path": "mcp/src/tools/health.ts",
+      "git_blob": "686dc675daf902d748246d633289e966d1bc1c9f",
+      "sha256": "7c1ecd56d45fd681d9f8722a938cb64649be1f4e0dd991309f04127f00136e34"
+    },
+    {
+      "path": "mcp/src/tools/kalender.ts",
+      "git_blob": "1bb10d345aa0efaf121418caf0a00a3f587776b8",
+      "sha256": "a4d7a16e2eb4d6d7d49bb87bddf92e2d7e8f7f8fc6f1b59d162741efdfccb19a"
+    },
+    {
+      "path": "mcp/src/tools/metadata.ts",
+      "git_blob": "3710a502cb7c5066fdfb3ce987e3ad103e276008",
+      "sha256": "18d6b7157bc381255819786451534322c1456c3dbcbc988ef74795e7fc1fd9a1"
+    },
+    {
+      "path": "mcp/src/tools/paginatedDocuments.ts",
+      "git_blob": "34acfc1d4f366afe04b4fff2a86ec07994b5b3ad",
+      "sha256": "23d1fd3921b83574d1389d45340a066aba5e9fc8cd34981cfc999a482b4e730b"
+    },
+    {
+      "path": "mcp/src/tools/reports.ts",
+      "git_blob": "6053bf0db0af2eca20aa0ecfca1524425c632c47",
+      "sha256": "2f97b8029b82470ba234b1f4b8ccc4d0f13a6da476eeb785278bce0525b6f954"
+    },
+    {
+      "path": "mcp/src/tools/search.ts",
+      "git_blob": "6b2ff1d9d00e9e6bc42e13780f339706ed4c4f18",
+      "sha256": "d71f0259ad03ad0e1f7761ea1fb38612a7a3cf7a17ca9036212f4c46978280cb"
+    },
+    {
+      "path": "mcp/src/tools/votingGroup.ts",
+      "git_blob": "f643ee9cf1266a072bea0e7ab904e3379a4cb662",
+      "sha256": "0056b7cb937d5806e109bd2024111f52215dd4742cc9b9e5a64d526fe3903168"
+    },
+    {
+      "path": "mcp/src/types/index.ts",
+      "git_blob": "dacf0e683622110822152f6d4e47e300522e88d7",
+      "sha256": "0859b6d3ca9252b843a312a5669c7dad94ae83f3b54e70c35d80c01e9d889359"
+    },
+    {
+      "path": "mcp/src/utils/apiHelpers.ts",
+      "git_blob": "faf25d50a4cd3f3ef7c3e2b40ede22192e6de955",
+      "sha256": "6a0bebe91aea72287ce2d4347417bd31ad15d84878c86ded147f315fd7e9f397"
+    },
+    {
+      "path": "mcp/src/utils/cache.ts",
+      "git_blob": "dda75d84836eca639d4502ddde2c7a5815353c2b",
+      "sha256": "99c43a7bfcd4f8035399a157f28092ebd3fb82ec7212f4720e46b260a7e5dbd6"
+    },
+    {
+      "path": "mcp/src/utils/g0vApi.ts",
+      "git_blob": "ed5b743679e47ba6ceada05ffc2106cbf41b7860",
+      "sha256": "201a802aef1b109202a708f3e917e05d360071a0767dec0d9970d16176c51f93"
+    },
+    {
+      "path": "mcp/src/utils/helpers.ts",
+      "git_blob": "032ea4b8a7442f658de48def0e0bf2238e589b2b",
+      "sha256": "c22996622515f1010f429a8b51a0a9a5d59f469f6ed3c085ba8a02dda7c2a5f0"
+    },
+    {
+      "path": "mcp/src/utils/logger.ts",
+      "git_blob": "b40b7bb7752ce47b1f46775135bfca2dce3b3fec",
+      "sha256": "d83ebd034b4dfce14b6fe2235b23b0957119b649c157611a62a086e3251815de"
+    },
+    {
+      "path": "mcp/src/utils/partyAliases.ts",
+      "git_blob": "d36c554be6c90f5b8e31a39f10d2f2632003f704",
+      "sha256": "357e35dd779424416ae0bd346707af7465769dc2594d2edb54e8a0f0161cc0ea"
+    },
+    {
+      "path": "mcp/src/utils/rateLimiter.ts",
+      "git_blob": "6807ff61487cc33f45b9984ad20767eab84532d0",
+      "sha256": "bf73455deeca713a6171a29e09decf3b4cda424f884350cf9d17d0cb583ba109"
+    },
+    {
+      "path": "mcp/src/utils/responseSafety.ts",
+      "git_blob": "c97d6ac8db7734bac3878339a478d38f453a1e3d",
+      "sha256": "c0501b0e123569d7a889d53b3a8ee95f33542d1af22c7c3d14ad68db30ec5f2d"
+    },
+    {
+      "path": "mcp/src/utils/riksdagenApi.ts",
+      "git_blob": "8f1d84063b649d46434f9a68ba49b0e97005d1af",
+      "sha256": "5b6187172d66ca5e62f186d860e9a4392624ef5cac0957fb3b66dd83c899d3a0"
+    },
+    {
+      "path": "mcp/src/utils/telemetry.ts",
+      "git_blob": "87bf698f83d69f3d010e2823507c0f9fa6c5acf1",
+      "sha256": "45fd4702670c8a9a179ed7578aed23e700758f5bac248f7e26b6039b2b020ea3"
+    },
+    {
+      "path": "mcp/src/utils/validation.ts",
+      "git_blob": "bb077225b04b96e9ddaecb40b7c789dcf7086ec8",
+      "sha256": "1b4453620f4f7de555385c33185aebbabc75b32418121dbec14d91870c9b3b89"
+    },
+    {
+      "path": "mcp/tsconfig.json",
+      "git_blob": "156b6d5ef4ae0e0022e221556765ae180ec7b4e7",
+      "sha256": "b6efddf022f84d8d3e911e9249255b0f61f39f195889a38c9f88b021dc8e99aa"
+    },
+    {
+      "path": "package-lock.json",
+      "git_blob": "324dfda5cb0de255b17738c22d924598a89c9308",
+      "sha256": "087bcd0c5592d7074ba02262f0fd09120623ee1a0970f1a9628d750bc6f95158"
+    },
+    {
+      "path": "package.json",
+      "git_blob": "e010fbef02783461b39ee6bbcb78f199032a8c9e",
+      "sha256": "05b0228968109d276ab4b21cd8ea87333a27e58889872fbb11b0014ac2716390"
+    }
+  ]
+}

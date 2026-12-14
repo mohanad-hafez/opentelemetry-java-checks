@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "scope": "Only owned runner host helpers for nativev221 common condition; no model/task source changes",
+  "files": [
+    {
+      "name": "Dockerfile",
+      "bytes": 372,
+      "sha256": "d4c41aae1ed32ce96b908a5042a0c110c076ac007002110001315c0572dd3809"
+    },
+    {
+      "name": "SERVICE-SOURCE-MANIFEST.json",
+      "bytes": 8611,
+      "sha256": "0231b7dd3daf4dfb49ed1b4bed9814bae872341b869891f98f6172ccabe5b4d9"
+    },
+    {
+      "name": "native-service-lifecycle.sh",
+      "bytes": 2858,
+      "sha256": "edf7597079078356f80dffd735453bdd8f25a8d2b005a99fa092af6555cc0028"
+    },
+    {
+      "name": "public-data-squid.conf",
+      "bytes": 492,
+      "sha256": "8f43e8385249cdcaaf2103de2761601aef02cc3f1f03b5b90c922cece47879e4"
+    },
+    {
+      "name": "setup-env-harness.cjs",
+      "bytes": 2141,
+      "sha256": "9bd18a9270466b6ce66e46d2bbe59c6cbca371b22ce642096cad7e58517bcf17"
+    },
+    {
+      "name": "stdio-bootstrap.mjs",
+      "bytes": 298,
+      "sha256": "40c007c2ad2898d234a9e0249dd53601a8da0eca67ddd91a705c8a32cfe66795"
+    },
+    {
+      "name": "trusted-stage.cjs",
+      "bytes": 4865,
+      "sha256": "494aa09b1fcf1466ca9d2613a581a4fb29848d946df83c2a73ecf3222033da75"
+    },
+    {
+      "name": "verify-native-image.cjs",
+      "bytes": 12112,
+      "sha256": "c90cd6a253f61cc437b53f9badd0f2e3902f2f081bde5aec4d677b0798229fdd"
+    },
+    {
+      "name": "verify-service-source.cjs",
+      "bytes": 1127,
+      "sha256": "f498112ecae42ee673a2d7c9216a877af96a2b525bdb47e7e1df634585b98fd7"
+    }
+  ]
+}
