@@ -1,0 +1,79 @@
+name: Prove real owned K3s runtime with target disk and readable diagnostics
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: technical-k3s-real-runtime-public-r2-20261214
+  cancel-in-progress: false
+jobs:
+  real_owned_runtime:
+    if: github.repository == 'mohanad-hafez/opentelemetry-java-checks' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/technical-k3s-real-runtime-public-r2-20261214'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout exact controlled technical source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Validate shell and Python syntax without starting services
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n .github/controlled-k3s-real-v1/run-real-proof.sh
+          bash -n .github/controlled-k3s-real-v1/native-client.sh
+          bash -n .github/controlled-k3s-real-v1/recover-guest.sh
+          python3 -m py_compile .github/controlled-k3s-real-v1/socks-ssh.py .github/controlled-k3s-real-v1/asset-server.py
+
+          python3 -m py_compile .github/controlled-k3s-real-v1/host-resources.py .github/controlled-k3s-real-v1/make-public-evidence.py
+      - name: Real KVM systemd K3s and owned tailnet proof with no model
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n --preserve-env=GITHUB_WORKSPACE bash .github/controlled-k3s-real-v1/run-real-proof.sh "$GITHUB_WORKSPACE/.github/controlled-k3s-real-v1"
+      - name: Make only sanitized public evidence readable
+        id: readable_public_evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo -n python3 "$GITHUB_WORKSPACE/.github/controlled-k3s-real-v1/make-public-evidence.py" publish "$GITHUB_WORKSPACE/controlled-k3s-evidence" "$(id -u)" "$(id -g)"
+          python3 "$GITHUB_WORKSPACE/.github/controlled-k3s-real-v1/make-public-evidence.py" verify "$GITHUB_WORKSPACE/controlled-k3s-evidence" "$(id -u)" "$(id -g)"
+      - name: Preserve explicit sanitized proof and failure diagnostics
+        if: always() && steps.readable_public_evidence.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: k3s-real-runtime-public-r2-${{ github.run_id }}
+          path: |-
+            controlled-k3s-evidence/resources.json
+            controlled-k3s-evidence/PHASE-RESULT.json
+            controlled-k3s-evidence/host-package-versions.tsv
+            controlled-k3s-evidence/qemu-version.txt
+            controlled-k3s-evidence/snapshot-save.json
+            controlled-k3s-evidence/snapshot-restore.json
+            controlled-k3s-evidence/failed-input-identity.txt
+            controlled-k3s-evidence/PROOF.json
+            controlled-k3s-evidence/REDACTION.json
+            controlled-k3s-evidence/first/recovery.txt
+            controlled-k3s-evidence/first/ROUTE.json
+            controlled-k3s-evidence/first/SANDBOX.json
+            controlled-k3s-evidence/first/AUTH-NEGATIVE.json
+            controlled-k3s-evidence/second/recovery.txt
+            controlled-k3s-evidence/second/ROUTE.json
+            controlled-k3s-evidence/second/SANDBOX.json
+            controlled-k3s-evidence/second/AUTH-NEGATIVE.json
+            controlled-k3s-evidence/sanitized-qemu-private.log
+            controlled-k3s-evidence/sanitized-awf-private-first.log
+            controlled-k3s-evidence/sanitized-awf-private-second.log
+            controlled-k3s-evidence/sanitized-headscale-private.log
+            controlled-k3s-evidence/sanitized-headscale-config-private.log
+            controlled-k3s-evidence/sanitized-bootstrap-private.log
+            controlled-k3s-evidence/sanitized-apt-private.log
+            controlled-k3s-evidence/sanitized-apt-resolution-private.log
+            controlled-k3s-evidence/sanitized-resources-private.log
+            controlled-k3s-evidence/sanitized-serial-private.log
+            controlled-k3s-evidence/sanitized-fault-private.log
+            controlled-k3s-evidence/EVIDENCE-READABILITY.json
+          if-no-files-found: error
+          retention-days: 30

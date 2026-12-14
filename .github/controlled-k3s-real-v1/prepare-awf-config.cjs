@@ -1,0 +1,4 @@
+'use strict';
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');
+function configure(src,dest){assert.equal(dest,'/var/lib/controlled-k3s-private-v1/awf.json');const source=JSON.parse(fs.readFileSync(path.join(src,'AWF-SOURCE-CONFIG.json'))),config=structuredClone(source);assert.equal(source.apiProxy.enabled,true);assert.equal(source.container.imageTag,require('./AWF-SOURCE-CONFIG.json').container.imageTag);config.apiProxy={enabled:false};assert.deepEqual(config.network,source.network);assert.deepEqual(config.container,source.container);fs.writeFileSync(dest,JSON.stringify(config,null,2)+'\n',{flag:'wx'});return{model_proxy_removed_for_no_model_proof_only:true,native_network_and_images_unchanged:true};}
+if(require.main===module)configure(process.argv[2],process.argv[3]);module.exports={configure};
