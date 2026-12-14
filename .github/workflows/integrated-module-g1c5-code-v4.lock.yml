@@ -1,0 +1,11 @@
+name: Register module code
+on:
+  push:
+    branches: [integrated-module-g1c5-20261213-v4-registration]
+permissions: {}
+jobs:
+  register:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: 'true'
