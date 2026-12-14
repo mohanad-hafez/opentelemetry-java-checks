@@ -1,0 +1,1 @@
+Register one no-model native Riksdag root context route recovery.
