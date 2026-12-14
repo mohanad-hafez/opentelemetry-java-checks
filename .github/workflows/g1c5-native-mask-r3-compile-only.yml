@@ -1,0 +1,11 @@
+name: Register compiler check
+on:
+  push:
+    branches: [technical-g1c5-native-mask-r3-20261214-registration]
+permissions: {}
+jobs:
+  register:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: 'true'
